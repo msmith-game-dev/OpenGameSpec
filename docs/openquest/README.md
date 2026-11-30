@@ -60,11 +60,14 @@ is authoritative.
   expressed in JSON Schema, so a document can pass a stock validator and still be invalid.
 - **A conformance corpus**, treated as part of the specification rather than as an internal test
   fixture. Conformance is self-certified: run it and report what it says.
-- **A parser and validator (`@openquest/core`)** — in progress, not released. It is the first
-  implementation intended to enforce the semantic rules a stock validator cannot.
+- **A parser and validator (`@openquest/core`)** — the first implementation that enforces the
+  semantic rules a stock validator cannot.
+- **A command-line tool (`@openquest/cli`)** — `openquest validate` checks documents;
+  `openquest generate unity` turns a valid document into self-contained Unity C#.
+- **A Unity code generator (`@openquest/generators`)** — the first engine target, driven by
+  Arcanus Legends. Other engines are planned and unbuilt.
 
-There is **no CLI and no code generator yet.** Engine generators — Unity first — are planned and
-unbuilt.
+None of the tooling is published to npm yet; it runs from a clone of the repository.
 
 ## Getting started
 
