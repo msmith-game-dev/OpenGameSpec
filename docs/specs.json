@@ -31,6 +31,16 @@
       "repository": "https://github.com/msmith-game-dev/OpenItemSpec",
       "docs": "docs/openitem",
       "kinds": ["currency", "item", "recipe", "loot-table"]
+    },
+    {
+      "id": "opennpc",
+      "name": "OpenNPCSpec",
+      "summary": "A format for describing game NPCs: who they are, the services they offer, where they live, and where they are at each hour.",
+      "status": "draft",
+      "version": "0.1-draft",
+      "repository": "https://github.com/msmith-game-dev/OpenNPCSpec",
+      "docs": "docs/opennpc",
+      "kinds": ["npc", "npc-service", "place"]
     }
   ]
 }

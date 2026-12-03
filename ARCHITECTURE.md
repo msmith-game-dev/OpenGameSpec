@@ -191,6 +191,7 @@ here; the argument and the rejected alternatives live in the record.
 > now a decision waiting to be made, not one this file makes by assertion.
 >
 > **2026-12-03:** OpenDialogSpec adopted all six the same way (its ADR-0001) — the third adopter.
+> OpenNPCSpec (its ADR-0001) is the fourth.
 
 Recorded because a convention that lives only in the first specification's head gets reinvented by
 the second.

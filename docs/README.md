@@ -11,6 +11,7 @@ in, and where to find them ([ADR-0001](adr/0001-federated-spec-repositories.md))
 | [OpenQuestSpec](openquest/) | Quests, objectives, rewards | Draft | `0.1-draft` | [msmith-game-dev/OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec) |
 | [OpenDialogSpec](opendialog/) | Speakers, dialogue graphs, conditions, effects | Draft | `0.1-draft` | [msmith-game-dev/OpenDialogSpec](https://github.com/msmith-game-dev/OpenDialogSpec) |
 | [OpenItemSpec](openitem/) | Items, currencies, recipes, loot tables | Draft | `0.1-draft` | [msmith-game-dev/OpenItemSpec](https://github.com/msmith-game-dev/OpenItemSpec) |
+| [OpenNPCSpec](opennpc/) | NPCs, services, places, daily schedules | Draft | `0.1-draft` | [msmith-game-dev/OpenNPCSpec](https://github.com/msmith-game-dev/OpenNPCSpec) |
 
 **Scaffolded means the repository exists and the format does not.** A licence, contribution rules,
 and an empty corpus — no schema, no prose, no version. Nothing to build against.

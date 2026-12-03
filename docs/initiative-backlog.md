@@ -126,6 +126,17 @@ project is theatre. The trigger is the first outside contributor or the first st
 
 <!-- Move entries here when they become milestones. Record the date and the target repository. -->
 
+### OpenNPCSpec — created and promoted 2026-12-03
+
+**Created 2026-12-03** as a fourth specification, never an open entry here: pulled directly by
+Arcanus Legends' living village (its `docs/game_design/living_village.md` §7.3), which needed NPC
+identity, services, homes and daily schedules as data, and judged them wrong for OpenDialogSpec (a
+dialogue tool should not understand schedules) and for no specification (Arcanus would keep a
+hand-kept mirror). Founding records, `0.1-draft`, core, CLI and a Unity generator the same day; it
+adopted the six conventions (its ADR-0001, the fourth adopter) and ADR-0004 by deferral, defining the
+kinds `npc`, `npc-service` and `place`. **The repository is local only** until the project owner
+approves a public one; the registry names the URL it will have.
+
 ### OpenDialogSpec — promoted 2026-12-03
 
 **Promoted 2026-12-03** to milestones in OpenDialogSpec's own
