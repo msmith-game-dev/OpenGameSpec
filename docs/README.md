@@ -10,7 +10,7 @@ in, and where to find them ([ADR-0001](adr/0001-federated-spec-repositories.md))
 |---|---|---|---|---|
 | [OpenQuestSpec](openquest/) | Quests, objectives, rewards | Draft | `0.1-draft` | [msmith-game-dev/OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec) |
 | [OpenDialogSpec](opendialog/) | Dialogue trees, speakers, conditions | Scaffolded | — | [msmith-game-dev/OpenDialogSpec](https://github.com/msmith-game-dev/OpenDialogSpec) |
-| [OpenItemSpec](openitem/) | Items, stats, inventory semantics | Scaffolded | — | [msmith-game-dev/OpenItemSpec](https://github.com/msmith-game-dev/OpenItemSpec) |
+| [OpenItemSpec](openitem/) | Items, currencies, recipes, loot tables | Draft | `0.1-draft` | [msmith-game-dev/OpenItemSpec](https://github.com/msmith-game-dev/OpenItemSpec) |
 
 **Scaffolded means the repository exists and the format does not.** A licence, contribution rules,
 and an empty corpus — no schema, no prose, no version. Nothing to build against.
@@ -34,9 +34,10 @@ strings rather than as another generator's symbols. The rules each specification
 [`ARCHITECTURE.md`](../ARCHITECTURE.md#cross-specification-references); which specification owns
 which kind is in [`specs.json`](specs.json).
 
-Accepted is not adopted. OpenQuestSpec tracks its adoption as a milestone in its own repository, and
-until that ships no tool checks a reference across documents. The record was accepted without a
-line-by-line review, and its first real test is OpenItemSpec's first draft.
+Accepted is not yet adopted everywhere. OpenItemSpec's `0.1-draft` (2026-12-03) is the first
+specification built under it: its toolchain checks item references across documents and reports
+references to other specifications as unchecked. OpenQuestSpec tracks its own adoption as a
+milestone, and until that ships no tool checks a quest's reference to an item.
 
 ## How this folder works
 

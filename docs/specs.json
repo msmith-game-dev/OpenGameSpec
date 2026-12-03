@@ -24,11 +24,12 @@
     {
       "id": "openitem",
       "name": "OpenItemSpec",
-      "summary": "A format for describing items, their stats, and their inventory semantics.",
-      "status": "scaffolded",
-      "version": null,
+      "summary": "A format for describing game items, currencies, recipes and loot tables.",
+      "status": "draft",
+      "version": "0.1-draft",
       "repository": "https://github.com/msmith-game-dev/OpenItemSpec",
-      "docs": "docs/openitem"
+      "docs": "docs/openitem",
+      "kinds": ["currency", "item", "recipe", "loot-table"]
     }
   ]
 }

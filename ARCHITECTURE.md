@@ -185,6 +185,10 @@ here; the argument and the rejected alternatives live in the record.
 > and promoting a habit to a standard before a second specification has tested it is how a family
 > inherits mistakes nobody examined. A second specification adopting one of these is the evidence
 > that would make it binding, and that is when it earns an ADR here.
+>
+> **2026-12-03:** OpenItemSpec adopted all six in its own records (its ADR-0001, each convention a
+> row citing the OpenQuestSpec record it accepts). That is the second adopter; ratifying them here is
+> now a decision waiting to be made, not one this file makes by assertion.
 
 Recorded because a convention that lives only in the first specification's head gets reinvented by
 the second.

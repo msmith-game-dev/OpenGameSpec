@@ -26,6 +26,7 @@ website.
 | Repo | Path | Owns |
 |---|---|---|
 | OpenQuestSpec | `../OpenQuestSpec` | The quest format: schema, prose, corpus, generators |
+| OpenItemSpec | `../OpenItemSpec` | The item format (items, currencies, recipes, loot tables): schema, prose, corpus, generators |
 | arctic-flame-games-website | `../PublicCompanyWebsite` | The stack this site will copy (ADR-0002) |
 
 ## The two rules that matter
@@ -101,6 +102,6 @@ The docs argue rather than announce. Applies to anything added here:
 
 - State the cost of a decision, not just its benefit. Every ADR's `Negative` section is real.
 - Never overpromise. A `planned` specification says *this does not exist*, with no timeline — the
-  family has one draft specification and credibility is the only asset it has.
+  family has two draft specifications, both pulled by one game, and credibility is the only asset it has.
 - Prefer the concrete failure mode over the abstract principle: "a stale status publishes a lie"
   beats "keep documentation in sync."

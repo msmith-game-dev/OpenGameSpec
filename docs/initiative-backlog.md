@@ -109,21 +109,6 @@ see *Governance*. Adopting them is what would justify ratifying them; diverging 
 
 ---
 
-### OpenItemSpec
-
-**Why.** Items are the shared vocabulary of quest rewards, loot tables, shops, and inventory. Almost
-every other specification ends up referring to them, which makes it the family's most reused format
-and the one whose mistakes propagate furthest.
-
-**Scope.** As OpenDialogSpec.
-
-**Done when.** As OpenDialogSpec.
-
-**Blocked on.** The cross-specification reference decision. Items are the thing everything else
-points at, so designing them before deciding how pointing works is the wrong order.
-
----
-
 ### Governance
 
 **Why.** A studio evaluating a long-lived content-pipeline dependency asks two questions: who decides
@@ -163,6 +148,27 @@ project is theatre. The trigger is the first outside contributor or the first st
 ## Promoted
 
 <!-- Move entries here when they become milestones. Record the date and the target repository. -->
+
+### OpenItemSpec — promoted 2026-12-03
+
+**Promoted 2026-12-03** to milestones in OpenItemSpec's own
+[`MILESTONES.md`](https://github.com/msmith-game-dev/OpenItemSpec/blob/main/MILESTONES.md), once
+[ADR-0004](adr/0004-cross-specification-references.md) lifted the block below. Pulled by Arcanus
+Legends' item, wand, recipe and loot content. `0.1-draft` shipped the same day: schema, prose,
+corpus, core, CLI and a Unity generator. It **adopted** the six observed conventions, each in its own
+record (its ADR-0001) — the evidence the *conventions question* under OpenDialogSpec asks for. No
+record here ratifies them yet; that remains a family decision.
+
+**Why.** Items are the shared vocabulary of quest rewards, loot tables, shops, and inventory. Almost
+every other specification ends up referring to them, which makes it the family's most reused format
+and the one whose mistakes propagate furthest.
+
+**Scope.** As OpenDialogSpec.
+
+**Done when.** As OpenDialogSpec.
+
+**Blocked on.** The cross-specification reference decision. Items are the thing everything else
+points at, so designing them before deciding how pointing works is the wrong order.
 
 ### Cross-specification references — promoted 2026-12-03
 
