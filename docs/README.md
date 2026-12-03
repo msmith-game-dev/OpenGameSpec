@@ -26,13 +26,17 @@ A quest rewards an item; a dialogue line starts a quest; a loot table drops an i
 argument for being one family rests on documents in different specifications being able to name each
 other's entities — and on a tool being able to tell when a name points at nothing.
 
-**This is not decided yet.** [ADR-0004](adr/0004-cross-specification-references.md) proposes an
-answer, written 2026-12-03 against the real needs of Arcanus Legends (the first game built on the
-family): kind-qualified ids (`item:spellbook`), resolved across the set of documents a tool is given,
-with a missing document reported as unchecked rather than as an error, and generated code carrying
-foreign references as strings rather than as another generator's symbols. It is **Proposed**: no
-specification has adopted it, and none is required to until it is accepted. OpenItemSpec's schema
-work waits on it.
+**Decided 2026-12-03** in [ADR-0004](adr/0004-cross-specification-references.md), written against
+the real needs of Arcanus Legends (the first game built on the family): kind-qualified ids
+(`item:spellbook`), resolved across the set of documents a tool is given, with a missing document
+reported as unchecked rather than as an error, and generated code carrying foreign references as
+strings rather than as another generator's symbols. The rules each specification follows are in
+[`ARCHITECTURE.md`](../ARCHITECTURE.md#cross-specification-references); which specification owns
+which kind is in [`specs.json`](specs.json).
+
+Accepted is not adopted. OpenQuestSpec tracks its adoption as a milestone in its own repository, and
+until that ships no tool checks a reference across documents. The record was accepted without a
+line-by-line review, and its first real test is OpenItemSpec's first draft.
 
 ## How this folder works
 

@@ -145,6 +145,51 @@ describe('validateRegistry', () => {
     expect(errors).toHaveLength(1)
     expect(errors[0]).toMatch(/"status" must be one of/)
   })
+
+  describe('kinds (ADR-0004)', () => {
+    it('accepts kinds on a versioned spec', () => {
+      expect(errorsFor(valid({ kinds: ['quest', 'quest-objective'] }))).toEqual([])
+    })
+
+    it('accepts an entry with no kinds field', () => {
+      expect(errorsFor(valid())).toEqual([])
+    })
+
+    it('rejects a kind allocated to two specifications', () => {
+      const errors = validateRegistry(
+        {
+          specs: [
+            valid({ kinds: ['item'] }),
+            valid({ id: 'openitem', docs: 'docs/openitem', kinds: ['item'] }),
+          ],
+        },
+        allExist,
+      )
+      expect(errors).toHaveLength(1)
+      expect(errors[0]).toMatch(/"item" is already allocated to openquest/)
+    })
+
+    it('rejects a kind listed twice by one specification', () => {
+      expect(errorsFor(valid({ kinds: ['quest', 'quest'] }))[0]).toMatch(/already allocated/)
+    })
+
+    it('rejects a non-kebab-case kind', () => {
+      expect(errorsFor(valid({ kinds: ['Quest_Objective'] }))[0]).toMatch(/kebab-case/)
+    })
+
+    it('rejects a family kind using the vendor prefix', () => {
+      expect(errorsFor(valid({ kinds: ['x-arcanus-npc'] }))[0]).toMatch(/vendor prefix/)
+    })
+
+    it('rejects kinds on a scaffolded spec', () => {
+      const errors = errorsFor(valid({ status: 'scaffolded', version: null, kinds: ['item'] }))
+      expect(errors.some((e) => /only a specification with a version/.test(e))).toBe(true)
+    })
+
+    it('rejects kinds that are not an array', () => {
+      expect(errorsFor(valid({ kinds: 'quest' }))[0]).toMatch(/must be an array/)
+    })
+  })
 })
 
 function existsSyncSafe(p) {

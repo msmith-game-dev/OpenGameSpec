@@ -171,8 +171,9 @@ project is theatre. The trigger is the first outside contributor or the first st
 *specification*; what arrived is a pull from a real *game* — Arcanus Legends' village design needs
 quests, items, dialogue, NPC services and loot to point at each other — while OpenItemSpec and
 OpenDialogSpec are still empty. That is weaker evidence than the warning wanted, and ADR-0004 says
-so. The proposal is [ADR-0004](adr/0004-cross-specification-references.md) (Proposed). The definition
-of done below is unchanged and is the milestone's.
+so. The decision is [ADR-0004](adr/0004-cross-specification-references.md), **accepted 2026-12-03**;
+OpenQuestSpec tracks its adoption in its own `MILESTONES.md`. The definition of done below is
+unchanged and is the milestone's.
 
 **Why.** This is the initiative's actual thesis, and it is currently unaddressed. A quest reward is
 an item. A dialogue branch completes a quest objective. If each specification invents its own way to

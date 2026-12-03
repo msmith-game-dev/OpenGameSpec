@@ -76,7 +76,8 @@ Records in `docs/adr/` **bind the whole family** — reversing one means changin
 that adopted it, so the bar is high. A decision binding one specification belongs in that
 specification's `docs/adr/`.
 
-ADRs are written `Proposed` and accepted only by `/adr-review`. 0001 and 0002 are **Accepted**; 0003
+ADRs are written `Proposed` and accepted only by `/adr-review`. 0001, 0002 and 0004 (cross-specification
+references — kinds, allocated in `docs/specs.json`) are **Accepted**; 0003
 was **Rejected on scope** — it recorded file organisation rather than a family-binding decision.
 Read its rejection reason before proposing a record here; it is the clearest statement of the bar.
 

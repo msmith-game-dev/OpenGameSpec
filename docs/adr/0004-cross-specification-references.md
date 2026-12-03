@@ -1,7 +1,8 @@
 # ADR-0004: Reference another specification's entities by kind-qualified id, resolved across a catalogue
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
+- **Decided:** 2026-12-03, by the project owner (the Patron), through the Guild Hall
 - **Deciders:** Project owner (@msmith-game-dev)
 - **Driven by:** Arcanus Legends — its quest document today, and the village design that needs items,
   dialogue, NPC services and loot to point at each other (listed under *Context*)
@@ -256,3 +257,33 @@ step earlier from a closed Layer 3 validation in CI.
   OpenItemSpec ships; run closed validation in its CI once a second document exists.
 - Promote *A single reference syntax* and *Cross-spec validation* in `docs/idea-backlog.md` to this
   record when it is accepted.
+
+## Review notes
+
+Accepted 2026-12-03 by the project owner, who approved the record as written and reserved the right
+to ask for changes once it has been used ("approve; worst case I will ask for changes after"). The
+decision was not contested. Recorded honestly, because it bears on how much weight the record can
+carry: **no line-by-line review changed the text before acceptance.** The first real test is
+OpenItemSpec's 0.1-draft, written straight after acceptance — the first specification to define
+kinds under this record. Anything it finds wrong is a new record that supersedes this one, not an
+edit here.
+
+What acceptance did, in the same change:
+
+- **Kinds allocated** in `docs/specs.json`: `quest` and `quest-objective` to OpenQuestSpec. A kind
+  is allocated to a specification when its schema defines it, not before — a scaffolded
+  specification has no schema to define a kind in. `scripts/validate-registry.mjs` rejects a kind
+  allocated twice, a kind that is not kebab-case, a family kind using the vendor prefix `x-`, and
+  kinds on a specification with no version.
+- **Rules moved** into `ARCHITECTURE.md` (*Cross-specification references*), stated prescriptively.
+- **Adoption tracked** in OpenQuestSpec's `MILESTONES.md` (*Adopt cross-specification references*,
+  now unblocked). The registry check is the only family code this record asks for; resolvers belong
+  to each specification's toolchain (Follow-up above).
+
+Two points the first adopters should watch, left open on purpose:
+
+- **Allocation order.** A kind is allocated when the defining schema ships. Two specifications
+  drafting in parallel could both want `npc`; the first registry commit wins. Cheap at three
+  specifications; revisit if contention appears.
+- **Redundant qualifiers.** The record says tools *should* accept `item:spellbook` in a typed `item`
+  slot. The first two validators must agree on that, or authors learn two dialects.

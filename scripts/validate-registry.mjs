@@ -19,6 +19,9 @@ export const STATUSES = ['planned', 'scaffolded', 'draft', 'stable', 'deprecated
 
 const ID_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/
 
+/** Family kind names (ADR-0004): kebab-case, and never the vendor prefix `x-`. */
+const KIND_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/
+
 /**
  * @param {unknown} registry parsed docs/specs.json
  * @param {{ overviewExists: (docsPath: string) => boolean }} deps
@@ -33,6 +36,8 @@ export function validateRegistry(registry, { overviewExists }) {
   }
 
   const seen = new Set()
+  /** kind -> id of the specification it is allocated to (ADR-0004: allocated once, family-wide). */
+  const kindOwners = new Map()
 
   for (const [i, spec] of registry.specs.entries()) {
     const at = `specs[${i}]${spec?.id ? ` (${spec.id})` : ''}`
@@ -92,6 +97,35 @@ export function validateRegistry(registry, { overviewExists }) {
       }
       if (typeof spec.repository !== 'string' || !spec.repository.startsWith('https://')) {
         fail(`${at}: a ${spec.status} specification must have an https repository URL`)
+      }
+    }
+
+    // Kinds (ADR-0004). Optional: a specification lists the entity kinds its schema defines, so
+    // other specifications can reference them. A kind allocated twice would let two formats claim
+    // the same `item:` prefix, and a resolver could not tell which document to index.
+    if (spec?.kinds !== undefined) {
+      if (!Array.isArray(spec.kinds)) {
+        fail(`${at}: "kinds" must be an array of kind names`)
+      } else {
+        if (spec.kinds.length > 0 && (typeof spec.version !== 'string' || spec.version.trim() === '')) {
+          fail(`${at}: only a specification with a version (a schema) can define kinds`)
+        }
+        for (const kind of spec.kinds) {
+          if (typeof kind !== 'string' || !KIND_PATTERN.test(kind)) {
+            fail(`${at}: kind ${JSON.stringify(kind)} must be kebab-case`)
+            continue
+          }
+          if (kind.startsWith('x-')) {
+            fail(`${at}: kind "${kind}" uses the vendor prefix x-, which family kinds may not`)
+            continue
+          }
+          const owner = kindOwners.get(kind)
+          if (owner !== undefined) {
+            fail(`${at}: kind "${kind}" is already allocated to ${owner}`)
+          } else {
+            kindOwners.set(kind, spec?.id ?? at)
+          }
+        }
       }
     }
   }

@@ -1,6 +1,9 @@
 # Milestones
 
-## Cross-specification references [ACTIVE]
+## Cross-specification references [COMPLETED]
+
+> Completed 2026-12-03. ADR-0004 accepted by the project owner; kinds allocated; OpenQuestSpec
+> adoption tracked.
 
 > Decide how a document in one specification names an entity another specification defines — the
 > syntax, how a referenced specification is versioned, how references resolve across documents, what
@@ -26,9 +29,14 @@ schema is written here.
 - [x] Each specification repository records what adopting it would mean for it
 - [x] The family overview (`docs/README.md`) says the question is open and where the proposal is,
       without stating its rules as settled
-- [ ] ADR-0004 **accepted** by `/adr-review` (the owner's call)
-- [ ] OpenQuestSpec has an issue tracking its adoption — the initiative's definition of done. Opened
+- [x] ADR-0004 **accepted** by `/adr-review` (the owner's call) — 2026-12-03, approved as written,
+      changes reserved for after first use (see the record's review notes)
+- [x] OpenQuestSpec has an issue tracking its adoption — the initiative's definition of done. Opened
       on acceptance, not before: an issue for a Proposed record invites work that may be thrown away
+      — tracked as the milestone *Adopt cross-specification references* in OpenQuestSpec's
+      `MILESTONES.md` (unblocked 2026-12-03), per this repository's backlog routing: work inside one
+      specification lives in that repository's milestones. A GitHub issue mirroring it is opened
+      when the commits are pushed
 
 ### Tasks
 
@@ -37,8 +45,8 @@ schema is written here.
 - [x] Move the initiative to *Promoted*; describe the open question in `docs/README.md`, and point
       the OpenItemSpec and OpenDialogSpec overviews at the proposal
 - [x] Follow-up notes in OpenQuestSpec, OpenItemSpec and OpenDialogSpec (`MILESTONES.md` in each)
-- [ ] Review and accept (or revise) ADR-0004
-- [ ] On acceptance: allocate kinds in `docs/specs.json` and reject double allocation in
+- [x] Review and accept (or revise) ADR-0004
+- [x] On acceptance: allocate kinds in `docs/specs.json` and reject double allocation in
       `scripts/validate-registry.mjs`; move ADR-0004's rules into `ARCHITECTURE.md`; promote the two
       matching lines in `docs/idea-backlog.md`; open the OpenQuestSpec issue
 

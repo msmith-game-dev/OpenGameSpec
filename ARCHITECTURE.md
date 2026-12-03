@@ -1,6 +1,6 @@
 # Architecture
 
-> Last updated: 2026-08-25
+> Last updated: 2026-12-03
 
 > **The website is built and live** at <https://opengamespec.com>, deploying from `main` as of
 > 2026-08-25. `src/` describes real code. Visual identity is in [DESIGN.md](DESIGN.md).
@@ -118,6 +118,7 @@ Every entry carries:
 | `version` | Current version string, or `null` when `planned` |
 | `repository` | Canonical repository URL, or `null` when `planned` |
 | `docs` | Path to the overview folder under `docs/` |
+| `kinds` | Optional. Entity kinds the specification's schema defines (ADR-0004). Each kind is allocated to exactly one specification, family-wide |
 
 `status: planned` means **no repository exists**. It is not a soft launch — it is a public statement
 that the work has not started, and the website must render it as such rather than as a coming-soon
@@ -132,6 +133,44 @@ format nobody has designed, and a null repository would hide one that is public.
 schema does, so `publishedSpecs()` keys on that single fact rather than on a status allowlist that
 would need editing every time a status is added — which is exactly the edit that was missed when
 `scaffolded` arrived and briefly counted two empty repositories as published.
+
+**Kinds are allocated here and defined there.** A kind (`quest`, `item`) is listed under the one
+specification whose schema defines it, and only once that schema exists — a scaffolded entry has no
+kinds. The validator rejects a kind allocated twice, a non-kebab-case kind, and a family kind using
+the vendor prefix `x-`. A kind, once allocated, is never renamed or reused. This is the registry's
+second deliberate duplication (ADR-0004) and fails the same silent way: a kind missing here is a kind
+two specifications can both claim.
+
+---
+
+## Cross-specification references
+
+**Binding on every specification** — decided family-wide in
+[ADR-0004](docs/adr/0004-cross-specification-references.md) (Accepted 2026-12-03). The rules live
+here; the argument and the rejected alternatives live in the record.
+
+- **Every referenceable entity has a kind**, allocated in `docs/specs.json` to exactly one
+  specification. Projects name their own content with vendor kinds, `x-<vendor>-<kind>`, which
+  family tools never resolve.
+- **A reference is a JSON string**: `[kind ":"] id-path`, where a nested entity names its parents
+  (`quest-objective:tutorial-1/open-chest`). In a field whose schema fixes the kind (a *typed slot*)
+  the value is the bare id; in a field that may hold several kinds (an *open slot*) it is qualified.
+  Unqualified strings in open slots stay opaque host data. Tools should accept a redundant qualifier
+  that matches a typed slot's kind.
+- **References carry no specification version.** Documents declare their own version; projects pin
+  toolchains and keep their documents in their own repository.
+- **Identity is per kind across a catalogue** — the set of documents a tool is given in one run. The
+  same id of one kind in two documents is an error. References never name a file or a JSON path.
+- **Referenceable entities live in id-keyed maps**, and each specification ships, beside its
+  schema, a zero-dependency **exports declaration** saying which maps hold which kind, per version.
+- **Validation has three layers**: structural (schema), semantic (one document), cross-document. A
+  validator given one document checks reference grammar only. Kind present in the catalogue, id
+  missing: error. Kind absent: unchecked, counted, not an error — unless the run is *closed*, when
+  it is. Vendor kinds and unqualified strings are never resolved.
+- **Generators emit their own ids as typed constants and foreign references as kind + id strings**,
+  never as a symbol from another specification's generated code, so each output compiles alone.
+- **Shipped ids are permanent.** Saves and references both store them; a rename is a breaking
+  content change. Specifications say so in their prose.
 
 ---
 

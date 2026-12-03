@@ -10,7 +10,7 @@ Status: **Proposed** (awaiting `/adr-review`) · **Accepted** · **Rejected** ·
 | [0001](0001-federated-spec-repositories.md) | Each specification lives in its own repository; OpenGameSpec describes, never defines | **Accepted** | 2026-08-25 |
 | [0002](0002-vite-react-website.md) | Build the website with Vite, React, and Tailwind | **Accepted** | 2026-08-25 |
 | [0003](0003-two-backlogs.md) | Separate the idea backlog from the initiative backlog | ~~Rejected~~ | 2026-08-25 |
-| [0004](0004-cross-specification-references.md) | Reference another specification's entities by kind-qualified id, resolved across a catalogue | Proposed | 2026-12-03 |
+| [0004](0004-cross-specification-references.md) | Reference another specification's entities by kind-qualified id, resolved across a catalogue | **Accepted** | 2026-12-03 |
 
 ## Scope
 
@@ -37,10 +37,14 @@ specification and costs a `git mv` to reverse. Read its rejection reason for whe
 lives — and read it before proposing anything here, because it is the clearest statement of what this
 folder is not for.
 
-Both accepted records carry `## Review notes` describing what the review changed. In each case the
+0001 and 0002 carry `## Review notes` describing what the review changed. In each case the
 decision survived and the *argument* did not: 0001 was beating a strawman version of git submodules,
 and 0002 had omitted Next.js, the option most readers would look for first. Neither changed the
 outcome. Both are worth reading as a record of how thin an unreviewed alternatives section can be.
+
+**0004 was accepted without a line-by-line review**: the owner approved it as written and reserved
+the right to ask for changes after first use. Its review notes say so, and name OpenItemSpec's first
+draft as the record's first real test.
 
 ## Where things live
 

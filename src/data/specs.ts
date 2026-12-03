@@ -22,6 +22,8 @@ export interface Spec {
   repository: string | null
   /** Repo-relative path to the overview folder, e.g. `docs/openquest`. */
   docs: string
+  /** Entity kinds this specification defines, allocated family-wide (ADR-0004). Absent = none. */
+  kinds?: string[]
 }
 
 export const specs: Spec[] = registry.specs as Spec[]

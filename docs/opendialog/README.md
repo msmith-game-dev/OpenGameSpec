@@ -32,8 +32,9 @@ Recorded now so the eventual design work does not start by rediscovering them.
 
 - **How a line references something outside the dialogue** — a quest, an item, a world flag. This is
   the [cross-specification reference](../initiative-backlog.md) problem, and dialogue is where it
-  becomes unavoidable. A family answer is **proposed, not accepted**:
-  [ADR-0004](../adr/0004-cross-specification-references.md).
+  becomes unavoidable. The family answer was **accepted** on 2026-12-03:
+  [ADR-0004](../adr/0004-cross-specification-references.md). Dialogue effects and conditions are open
+  slots, so they hold qualified references (`quest:wellspring`).
 - **Whether conditions and effects are expressions or declarations.** An expression language is more
   capable and drags in parsing, evaluation-order semantics, and a security surface. A declarative
   vocabulary is duller and portable. The prior art splits on exactly this line.

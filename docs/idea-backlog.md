@@ -24,10 +24,8 @@
 
 ### Shared across the family
 
-- A single reference syntax for pointing at an entity defined by another specification
 - A shared `info` block — title, description, version, licence — identical in every specification
 - One conformance corpus format, so a validator's test harness works for every specification
-- Cross-spec validation: a tool that checks a quest's reward item actually exists in the item document
 - A `x-` extension registry so studios can discover each other's conventions instead of colliding
 - Shared vocabulary document: what "entity", "reference", "condition" mean across the family
 - A family-wide changelog so an adopter can see everything that moved in one place
@@ -66,6 +64,8 @@
 - 2026-08-25 — A website for the family, in the style of openapis.org → initiative **The website**
 - 2026-08-25 — Decide how one specification references another's entities → initiative **Cross-specification references**
 - 2026-08-25 — Publish schemas at stable URLs for editor autocomplete → initiative **Stable schema URLs**
+- 2026-12-03 — A single reference syntax for pointing at an entity defined by another specification → ADR-0004 (Accepted)
+- 2026-12-03 — Cross-spec validation: a tool that checks a quest's reward item actually exists in the item document → ADR-0004, Layer 3 (Accepted; implemented per specification)
 
 ## Dropped
 
