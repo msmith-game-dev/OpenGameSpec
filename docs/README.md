@@ -9,7 +9,7 @@ in, and where to find them ([ADR-0001](adr/0001-federated-spec-repositories.md))
 | Specification | Covers | Status | Version | Repository |
 |---|---|---|---|---|
 | [OpenQuestSpec](openquest/) | Quests, objectives, rewards | Draft | `0.1-draft` | [msmith-game-dev/OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec) |
-| [OpenDialogSpec](opendialog/) | Dialogue trees, speakers, conditions | Scaffolded | — | [msmith-game-dev/OpenDialogSpec](https://github.com/msmith-game-dev/OpenDialogSpec) |
+| [OpenDialogSpec](opendialog/) | Speakers, dialogue graphs, conditions, effects | Draft | `0.1-draft` | [msmith-game-dev/OpenDialogSpec](https://github.com/msmith-game-dev/OpenDialogSpec) |
 | [OpenItemSpec](openitem/) | Items, currencies, recipes, loot tables | Draft | `0.1-draft` | [msmith-game-dev/OpenItemSpec](https://github.com/msmith-game-dev/OpenItemSpec) |
 
 **Scaffolded means the repository exists and the format does not.** A licence, contribution rules,
@@ -36,7 +36,9 @@ which kind is in [`specs.json`](specs.json).
 
 Accepted is not yet adopted everywhere. OpenItemSpec's `0.1-draft` (2026-12-03) is the first
 specification built under it: its toolchain checks item references across documents and reports
-references to other specifications as unchecked. OpenQuestSpec tracks its own adoption as a
+references to other specifications as unchecked. OpenDialogSpec's `0.1-draft` (2026-12-03) is the
+second: its conditions and effects are open slots holding `quest:`, `quest-objective:` and `item:`
+references, which its toolchain reports as unchecked (errors with `--closed`). OpenQuestSpec tracks its own adoption as a
 milestone, and until that ships no tool checks a quest's reference to an item.
 
 ## How this folder works

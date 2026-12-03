@@ -15,11 +15,12 @@
     {
       "id": "opendialog",
       "name": "OpenDialogSpec",
-      "summary": "A format for describing dialogue: speakers, lines, branches, and the conditions that gate them.",
-      "status": "scaffolded",
-      "version": null,
+      "summary": "A format for describing game dialogue: speakers, lines, choices, and the declarative conditions and effects that gate them.",
+      "status": "draft",
+      "version": "0.1-draft",
       "repository": "https://github.com/msmith-game-dev/OpenDialogSpec",
-      "docs": "docs/opendialog"
+      "docs": "docs/opendialog",
+      "kinds": ["speaker", "dialog", "dialog-node"]
     },
     {
       "id": "openitem",

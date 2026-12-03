@@ -12,17 +12,17 @@ HTTP APIs.
 
 > ## ⚠ Early — one specification exists, and it is a draft
 >
-> [OpenQuestSpec](docs/openquest/) is at `0.1-draft` and promises **no compatibility between draft
-> versions**. Everything else on this page is planned, not built. Nothing here should be treated as
-> stable.
+> [OpenQuestSpec](docs/openquest/), [OpenItemSpec](docs/openitem/) and
+> [OpenDialogSpec](docs/opendialog/) are at `0.1-draft` and promise **no compatibility between draft
+> versions**. Nothing here should be treated as stable.
 
 ## The specifications
 
 | Specification | Covers | Status | Repository |
 |---|---|---|---|
 | [OpenQuestSpec](docs/openquest/) | Quests, objectives, rewards | `0.1-draft` | [msmith-game-dev/OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec) |
-| [OpenDialogSpec](docs/opendialog/) | Dialogue trees, speakers, conditions | Scaffolded, no schema | [msmith-game-dev/OpenDialogSpec](https://github.com/msmith-game-dev/OpenDialogSpec) |
-| [OpenItemSpec](docs/openitem/) | Items, stats, inventory semantics | Scaffolded, no schema | [msmith-game-dev/OpenItemSpec](https://github.com/msmith-game-dev/OpenItemSpec) |
+| [OpenDialogSpec](docs/opendialog/) | Speakers, dialogue graphs, conditions, effects | `0.1-draft` | [msmith-game-dev/OpenDialogSpec](https://github.com/msmith-game-dev/OpenDialogSpec) |
+| [OpenItemSpec](docs/openitem/) | Items, currencies, recipes, loot tables | `0.1-draft` | [msmith-game-dev/OpenItemSpec](https://github.com/msmith-game-dev/OpenItemSpec) |
 
 Each specification lives in **its own repository** and is versioned independently. This repository is
 the umbrella: it holds the overview for each specification, the shared conventions they follow, and
@@ -38,8 +38,8 @@ docs/
   initiative-backlog.md   cross-cutting work: what the initiative does next
   idea-backlog.md         raw ideas, one line each, not committed to
   openquest/              overview, status, and links for OpenQuestSpec
-  opendialog/             ditto — planned
-  openitem/               ditto — planned
+  opendialog/             ditto for OpenDialogSpec
+  openitem/               ditto for OpenItemSpec
   adr/                    why this repository is shaped the way it is
 ```
 

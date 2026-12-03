@@ -28,16 +28,16 @@ describe('SpecPage', () => {
     )
   })
 
-  it('links a scaffolded specification to its repository but claims no version', () => {
-    // Scaffolded is the one status where the repository is real and the format is not, so the
-    // page must offer the link and still say plainly there is nothing to build against.
+  it('stamps a draft specification with its version once it leaves scaffolding', () => {
+    // OpenDialogSpec was the scaffolded fixture until its 0.1-draft (2026-12-03). The registry now
+    // has no scaffolded entry, so the scaffolded label is covered by StatusStamp.test.tsx alone.
     renderAt('/specifications/opendialog')
     expect(screen.getByRole('link', { name: 'View the repository' })).toHaveAttribute(
       'href',
       'https://github.com/msmith-game-dev/OpenDialogSpec',
     )
-    expect(screen.getByTestId('status-stamp')).toHaveTextContent('No schema yet')
-    expect(screen.getByTestId('status-stamp').textContent).not.toMatch(/draft|coming|soon/i)
+    expect(screen.getByTestId('status-stamp')).toHaveTextContent('Draft')
+    expect(screen.getByTestId('status-stamp').textContent).not.toMatch(/No schema yet/i)
   })
 
   it('falls back to 404 for an unknown specification', () => {

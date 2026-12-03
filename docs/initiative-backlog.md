@@ -86,29 +86,6 @@ URL, and a `$schema` reference gives autocomplete in VS Code with nothing instal
 
 ---
 
-### OpenDialogSpec
-
-**Why.** Dialogue is the second-most rebuilt content format in games after quests, and it is the one
-with the most existing prior art to learn from (Yarn Spinner, Ink, Twine). It is also the natural
-proving ground for cross-specification references, because dialogue that cannot start a quest is
-dialogue nobody ships.
-
-**Scope.** Repository, `0.1-draft` schema, specification prose, conformance corpus — following the
-shared conventions in `ARCHITECTURE.md`.
-
-**Done when.** The repository exists, the corpus runs green, and the registry lists it as `draft`.
-
-**Blocked on.** OpenQuestSpec reaching a state where its patterns are worth copying. Starting a
-second specification before the first has a working validator means guessing twice instead of
-learning once — and the conventions this family shares are currently observations from a sample of
-one.
-
-**Triggers the conventions question.** Whichever of this and OpenItemSpec starts first forces the
-family to decide whether the six conventions in `ARCHITECTURE.md` are binding or merely observed —
-see *Governance*. Adopting them is what would justify ratifying them; diverging needs an ADR.
-
----
-
 ### Governance
 
 **Why.** A studio evaluating a long-lived content-pipeline dependency asks two questions: who decides
@@ -148,6 +125,35 @@ project is theatre. The trigger is the first outside contributor or the first st
 ## Promoted
 
 <!-- Move entries here when they become milestones. Record the date and the target repository. -->
+
+### OpenDialogSpec — promoted 2026-12-03
+
+**Promoted 2026-12-03** to milestones in OpenDialogSpec's own
+[`MILESTONES.md`](https://github.com/msmith-game-dev/OpenDialogSpec/blob/main/MILESTONES.md), pulled by
+Arcanus Legends' NPC dialogue (time-of-day greetings, quest-step lines, service buttons). Seven
+founding records and a Yarn Spinner / Ink / Twine survey, then `0.1-draft` the same day: schema,
+prose, corpus, core, CLI and a Unity generator. It **adopted** the six observed conventions in its
+own ADR-0001 — the third adopter — and **deferred** cross-specification references to
+[ADR-0004](adr/0004-cross-specification-references.md) instead of writing its own.
+
+**Why.** Dialogue is the second-most rebuilt content format in games after quests, and it is the one
+with the most existing prior art to learn from (Yarn Spinner, Ink, Twine). It is also the natural
+proving ground for cross-specification references, because dialogue that cannot start a quest is
+dialogue nobody ships.
+
+**Scope.** Repository, `0.1-draft` schema, specification prose, conformance corpus — following the
+shared conventions in `ARCHITECTURE.md`.
+
+**Done when.** The repository exists, the corpus runs green, and the registry lists it as `draft`.
+
+**Blocked on.** OpenQuestSpec reaching a state where its patterns are worth copying. Starting a
+second specification before the first has a working validator means guessing twice instead of
+learning once — and the conventions this family shares are currently observations from a sample of
+one.
+
+**Triggers the conventions question.** Whichever of this and OpenItemSpec starts first forces the
+family to decide whether the six conventions in `ARCHITECTURE.md` are binding or merely observed —
+see *Governance*. Adopting them is what would justify ratifying them; diverging needs an ADR.
 
 ### OpenItemSpec — promoted 2026-12-03
 
