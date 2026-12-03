@@ -50,4 +50,7 @@ The [cross-specification reference](../initiative-backlog.md) decision. Items ar
 everything else points at, so designing them before deciding how pointing works is the wrong order —
 the reference design would end up derived from whatever OpenItemSpec happened to do first.
 
+That decision now has a draft: [ADR-0004](../adr/0004-cross-specification-references.md), written
+2026-12-03 and **Proposed, not accepted**. Until it is accepted the block stands.
+
 See [`initiative-backlog.md`](../initiative-backlog.md) for the full entry.

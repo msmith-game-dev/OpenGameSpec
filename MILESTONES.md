@@ -1,5 +1,58 @@
 # Milestones
 
+## Cross-specification references [ACTIVE]
+
+> Decide how a document in one specification names an entity another specification defines — the
+> syntax, how a referenced specification is versioned, how references resolve across documents, what
+> a tool does when the other document is missing, and how generated code exposes a foreign id.
+
+Promoted from the *Cross-specification references* initiative on 2026-12-03. Driven by Arcanus
+Legends: its quest document already names items, spell modules, enemies and places as opaque strings,
+and its village design (`docs/game_design/living_village.md` in that repository) adds dialogue that
+starts quests, NPC services that offer recipe sets, and loot tables that drop items. ADR-0004 lists
+those needs (N1–N8) and answers each.
+
+**The deliverable is a decision, not code.** Adopting it is one milestone per specification
+repository, each blocked on this record's acceptance. Nothing in OpenItemSpec or OpenDialogSpec's
+schema is written here.
+
+### Acceptance Criteria
+
+- [x] A family ADR, `Proposed`, covering reference syntax, versioning and pinning of the referenced
+      specification, resolution and validation across documents (including the CLI behaviour when the
+      other document is missing), and how generators expose foreign ids
+      — [ADR-0004](docs/adr/0004-cross-specification-references.md)
+- [x] The ADR lists the real needs it was written against and shows a form for each
+- [x] Each specification repository records what adopting it would mean for it
+- [x] The family overview (`docs/README.md`) says the question is open and where the proposal is,
+      without stating its rules as settled
+- [ ] ADR-0004 **accepted** by `/adr-review` (the owner's call)
+- [ ] OpenQuestSpec has an issue tracking its adoption — the initiative's definition of done. Opened
+      on acceptance, not before: an issue for a Proposed record invites work that may be thrown away
+
+### Tasks
+
+- [x] List Arcanus's cross-specification needs from its quest document and village design
+- [x] Write ADR-0004 as `Proposed`; index it in `docs/adr/README.md`
+- [x] Move the initiative to *Promoted*; describe the open question in `docs/README.md`, and point
+      the OpenItemSpec and OpenDialogSpec overviews at the proposal
+- [x] Follow-up notes in OpenQuestSpec, OpenItemSpec and OpenDialogSpec (`MILESTONES.md` in each)
+- [ ] Review and accept (or revise) ADR-0004
+- [ ] On acceptance: allocate kinds in `docs/specs.json` and reject double allocation in
+      `scripts/validate-registry.mjs`; move ADR-0004's rules into `ARCHITECTURE.md`; promote the two
+      matching lines in `docs/idea-backlog.md`; open the OpenQuestSpec issue
+
+### Notes
+
+- **Evidence is one game, not two specifications.** The initiative's warning asked for a pull from a
+  second real specification. Both candidates are scaffolds, so the pull is Arcanus's content instead.
+  The record constrains other specifications only where resolution needs it (kinds, id-keyed maps, an
+  exports declaration) for that reason.
+- **No `0.1-draft` OpenQuestSpec document changes meaning.** Unqualified strings in `params` stay
+  opaque, so Arcanus's document is valid and correct as it stands.
+
+---
+
 ## The Website [COMPLETED]
 
 > Completed 2026-08-25. Live at <https://opengamespec.com>.

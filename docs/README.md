@@ -20,6 +20,20 @@ is legible, not as a promise.
 
 This table is the human-readable view of [`specs.json`](specs.json). **They change together.**
 
+## How the specifications refer to each other
+
+A quest rewards an item; a dialogue line starts a quest; a loot table drops an item. The family's
+argument for being one family rests on documents in different specifications being able to name each
+other's entities — and on a tool being able to tell when a name points at nothing.
+
+**This is not decided yet.** [ADR-0004](adr/0004-cross-specification-references.md) proposes an
+answer, written 2026-12-03 against the real needs of Arcanus Legends (the first game built on the
+family): kind-qualified ids (`item:spellbook`), resolved across the set of documents a tool is given,
+with a missing document reported as unchecked rather than as an error, and generated code carrying
+foreign references as strings rather than as another generator's symbols. It is **Proposed**: no
+specification has adopted it, and none is required to until it is accepted. OpenItemSpec's schema
+work waits on it.
+
 ## How this folder works
 
 | Path | What it holds |

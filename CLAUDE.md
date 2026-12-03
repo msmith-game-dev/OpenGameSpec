@@ -59,8 +59,8 @@ Note the backlogs live in `docs/`, **not** at the repo root. This departs from t
 skill's default of a root-level `idea-backlog.md` — it was an explicit requirement. Maintain them by
 hand rather than letting a skill write to the root.
 
-There is no `MILESTONES.md`. Work here is tracked in the initiative backlog until the website
-milestone starts.
+`MILESTONES.md` holds initiatives promoted to work in *this* repository (the website, the
+cross-specification references record). Everything else is tracked in the initiative backlog.
 
 ## Backlog routing
 

@@ -68,30 +68,6 @@ executing. Carried from ADR-0001 on acceptance.
 
 ---
 
-### Cross-specification references
-
-**Why.** This is the initiative's actual thesis, and it is currently unaddressed. A quest reward is
-an item. A dialogue branch completes a quest objective. If each specification invents its own way to
-point at another's entities, the family is three unrelated formats sharing a prefix — and the whole
-argument for an umbrella collapses.
-
-OpenQuestSpec already has the problem in miniature: `params.target` holds `"npc.bandit-leader"`, an
-opaque string only the game understands. That is correct for 0.1-draft and will not survive contact
-with a second specification that has an opinion about what an NPC is.
-
-**Scope.** Decide how a document in one specification names an entity defined in another: the
-reference syntax, whether resolution is in scope for validators at all, and what a tool that
-understands only one of the two specifications is required to do with a reference it cannot follow.
-The answer binds every specification, so it is an ADR here, not a schema change there.
-
-**Done when.** An ADR is accepted, and OpenQuestSpec has an issue tracking its adoption.
-
-**Warning.** This is the highest-leverage and highest-risk item in this file. Getting it wrong early
-is cheap; getting it wrong late means breaking every specification at once. Getting it *too early* is
-also a failure — the design should be pulled by a second real specification, not guessed at from one.
-
----
-
 ### Stable schema URLs
 
 **Why.** Editor autocomplete is the cheapest adoption mechanism a JSON format has. It requires the
@@ -188,7 +164,35 @@ project is theatre. The trigger is the first outside contributor or the first st
 
 <!-- Move entries here when they become milestones. Record the date and the target repository. -->
 
-_None yet._
+### Cross-specification references — promoted 2026-12-03
+
+**Promoted 2026-12-03** to the milestone *Cross-specification references* in this repository's
+[`MILESTONES.md`](../MILESTONES.md). The warning below asked for a pull from a second real
+*specification*; what arrived is a pull from a real *game* — Arcanus Legends' village design needs
+quests, items, dialogue, NPC services and loot to point at each other — while OpenItemSpec and
+OpenDialogSpec are still empty. That is weaker evidence than the warning wanted, and ADR-0004 says
+so. The proposal is [ADR-0004](adr/0004-cross-specification-references.md) (Proposed). The definition
+of done below is unchanged and is the milestone's.
+
+**Why.** This is the initiative's actual thesis, and it is currently unaddressed. A quest reward is
+an item. A dialogue branch completes a quest objective. If each specification invents its own way to
+point at another's entities, the family is three unrelated formats sharing a prefix — and the whole
+argument for an umbrella collapses.
+
+OpenQuestSpec already has the problem in miniature: `params.target` holds `"npc.bandit-leader"`, an
+opaque string only the game understands. That is correct for 0.1-draft and will not survive contact
+with a second specification that has an opinion about what an NPC is.
+
+**Scope.** Decide how a document in one specification names an entity defined in another: the
+reference syntax, whether resolution is in scope for validators at all, and what a tool that
+understands only one of the two specifications is required to do with a reference it cannot follow.
+The answer binds every specification, so it is an ADR here, not a schema change there.
+
+**Done when.** An ADR is accepted, and OpenQuestSpec has an issue tracking its adoption.
+
+**Warning.** This is the highest-leverage and highest-risk item in this file. Getting it wrong early
+is cheap; getting it wrong late means breaking every specification at once. Getting it *too early* is
+also a failure — the design should be pulled by a second real specification, not guessed at from one.
 
 ## Dropped
 
